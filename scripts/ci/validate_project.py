@@ -33,6 +33,7 @@ REQUIRED_FILES = [
     ".github/workflows/android_build.yml",
     "VISUAL_QUALITY_SPEC.md",
     "LOCALIZATION_SPEC.md",
+    "UPDATE_GUIDE.md",
     "localization/translations.csv",
     "scripts/systems/localization_manager.gd",
     "README.md",
@@ -86,6 +87,11 @@ def main() -> int:
             for line_i, r in enumerate(rows[1:], 2):
                 if len(r) < 3 or not r[0].strip() or not r[1].strip() or not r[2].strip():
                     errors.append(f"Incomplete translation row {line_i} in localization/translations.csv")
+
+    # 6. Verify permanent applicationId has not drifted
+    ep = ROOT / "export_presets.cfg"
+    if ep.exists() and 'package/unique_name="com.nullrunner.shift"' not in ep.read_text(encoding="utf-8"):
+        errors.append("applicationId drifted from com.nullrunner.shift in export_presets.cfg")
 
     if errors:
         print("VALIDATION FAILED:")

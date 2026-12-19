@@ -24,6 +24,7 @@ var _time: float = 0.0
 var core_node: Node3D
 var fragments: Array[MeshInstance3D] = []
 var distortion_shell: MeshInstance3D
+var destruction_wave: MeshInstance3D
 var telegraph_beam: MeshInstance3D
 var _beam_mat: StandardMaterial3D
 var _null_light: OmniLight3D
@@ -81,6 +82,22 @@ func _build_null_entity() -> void:
 	_null_light.omni_range = 28.0
 	core_node.add_child(_null_light)
 
+	# Expanding destruction wave ring showing space actively being consumed
+	destruction_wave = MeshInstance3D.new()
+	var wave_torus := TorusMesh.new()
+	wave_torus.inner_radius = 6.8
+	wave_torus.outer_radius = 7.6
+	destruction_wave.mesh = wave_torus
+	var wave_mat := StandardMaterial3D.new()
+	wave_mat.albedo_color = Color(0.82, 0.16, 1.0, 0.72)
+	wave_mat.emission_enabled = true
+	wave_mat.emission = Color(0.88, 0.2, 1.0)
+	wave_mat.emission_energy_multiplier = 3.6
+	wave_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	destruction_wave.material_override = wave_mat
+	destruction_wave.position = Vector3(0.0, 0.0, -3.5)
+	core_node.add_child(destruction_wave)
+
 	# Warning beam for flanking / overhead attacks
 	telegraph_beam = MeshInstance3D.new()
 	var beam_box := BoxMesh.new()
@@ -126,6 +143,10 @@ func _process(delta: float) -> void:
 	core_node.rotation.y += delta * 0.35
 	distortion_shell.rotation.x = sin(_time * 1.4) * 0.55
 	distortion_shell.rotation.y += delta * 1.2
+	if destruction_wave:
+		var wp: float = fmod(_time * 1.4, 1.0)
+		destruction_wave.scale = Vector3.ONE * (0.85 + wp * 1.15)
+		destruction_wave.position.z = -2.0 - wp * 8.0
 
 	for i in range(fragments.size()):
 		var ang: float = _time * (0.9 + float(i % 3) * 0.35) + float(i) * (TAU / float(fragments.size()))

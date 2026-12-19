@@ -15,6 +15,7 @@ var combo_label: Label
 var biome_label: Label
 var null_bar: ProgressBar
 var breaker_label: Label
+var energy_bar: ProgressBar
 var btn_left: Button
 var btn_right: Button
 var btn_pulse: Button
@@ -144,6 +145,17 @@ func _build_hud() -> void:
 	breaker_label.add_theme_font_size_override("font_size", 24)
 	root.add_child(breaker_label)
 
+	energy_bar = ProgressBar.new()
+	energy_bar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	energy_bar.offset_left = -248
+	energy_bar.offset_top = -278
+	energy_bar.offset_right = -28
+	energy_bar.offset_bottom = -262
+	energy_bar.max_value = 100.0
+	energy_bar.value = 35.0
+	energy_bar.show_percentage = false
+	root.add_child(energy_bar)
+
 	# Pause Overlay
 	pause_panel = PanelContainer.new()
 	pause_panel.visible = false
@@ -224,6 +236,10 @@ func update_biome(name_str: String) -> void:
 
 func update_null_danger(ratio: float) -> void:
 	null_bar.value = ratio * 100.0
+
+func update_energy(pct: float) -> void:
+	if energy_bar:
+		energy_bar.value = clampf(pct, 0.0, 100.0)
 
 func update_breakers(count: int) -> void:
 	_last_breakers = count

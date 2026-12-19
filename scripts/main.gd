@@ -58,6 +58,7 @@ func _setup_world() -> void:
 	player.gravity_shifted.connect(_on_player_shifted)
 	player.pulse_activated.connect(_on_pulse_activated)
 	player.player_died.connect(_on_player_died)
+	player.energy_changed.connect(func(c, _r): hud.update_energy(c))
 
 	the_null = TheNullAI.new()
 	the_null.target_player = player
@@ -91,7 +92,7 @@ func _setup_ui() -> void:
 	menu.play_pressed.connect(_start_game)
 
 	ScoringSystem.score_updated.connect(func(s, m, c): hud.update_score(s, m, c))
-	ScoringSystem.bonus_awarded.connect(func(label, pts): hud.show_warning("%s +%d" % [label, pts], 1.1))
+	ScoringSystem.bonus_awarded.connect(func(label, pts): hud.show_warning("%s +%d" % [tr("WARN_NEAR_MISS") if label == "NEAR MISS!" else tr("WARN_ARTIFACT"), pts], 1.1))
 
 func _apply_quality_preset(preset: String) -> void:
 	if not world_env or not world_env.environment:
@@ -198,13 +199,15 @@ func _check_collisions_and_pickups() -> void:
 				match kind:
 					CollectibleSystem.ItemKind.CRYSTAL:
 						ScoringSystem.collect_crystal()
+						player.add_energy(18.0)
+						hud.update_breakers(player.null_breakers)
 					CollectibleSystem.ItemKind.ARTIFACT:
 						ScoringSystem.collect_artifact()
 						the_null.on_player_speed_bonus(3.5)
 					CollectibleSystem.ItemKind.NULL_BREAKER:
 						player.add_null_breaker(1)
 						hud.update_breakers(player.null_breakers)
-						hud.show_warning("NULL BREAKER ACQUIRED", 1.2)
+						hud.show_warning(tr("WARN_BREAKER_READY"), 1.2)
 
 func _on_player_shifted(_surface: int) -> void:
 	ScoringSystem.record_shift()
@@ -219,7 +222,7 @@ func _on_pulse_activated(origin: Vector3, is_null_breaker: bool) -> void:
 		ScoringSystem.award_obstacle_clear(cleared)
 	if is_null_breaker:
 		the_null.push_back(18.0, 2.2)
-		hud.show_warning("NULL REPELLED!", 1.4)
+		hud.show_warning(tr("WARN_NULL_REPELLED"), 1.4)
 	else:
 		the_null.push_back(5.5, 0.7)
 
@@ -227,7 +230,7 @@ func _on_biome_changed(_id: int, data: Dictionary) -> void:
 	if hud:
 		hud.update_biome(data["name"])
 		if GameManager.state == GameConstants.GameState.PLAYING:
-			hud.show_warning("ENTERING: " + str(data["name"]), 1.6)
+			hud.show_warning("%s: %s" % [tr("WARN_ENTERING"), str(data["name"])], 1.6)
 
 func _on_null_proximity(danger: float) -> void:
 	if hud:
@@ -235,7 +238,7 @@ func _on_null_proximity(danger: float) -> void:
 
 func _on_null_telegraph(surface: int, _left: float) -> void:
 	if hud and surface == player.gravity_system.current_surface:
-		hud.show_warning("NULL ATTACK ON " + GameConstants.surface_name(surface), 0.4)
+		hud.show_warning("%s %s" % [tr("WARN_NULL_ATTACK"), GameConstants.surface_name(surface)], 0.4)
 
 func _on_null_caught() -> void:
 	player.die("CAUGHT_BY_THE_NULL")

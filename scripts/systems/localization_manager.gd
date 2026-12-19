@@ -40,6 +40,10 @@ const FALLBACK_EN: Dictionary = {
 	"GAMEOVER_BEST": "BEST",
 	"GAMEOVER_DISTANCE": "DISTANCE",
 	"GAMEOVER_NEW_RECORD": "NEW RECORD!",
+	"HUD_ENERGY": "ENERGY",
+	"WARN_PULSE_READY": "NULL BREAKER READY!",
+	"WARN_NULL_SURGE": "THE NULL SURGING!",
+	"WARN_DESTRUCTION_WAVE": "SPACE COLLAPSING!",
 }
 
 const FALLBACK_RU: Dictionary = {
@@ -66,6 +70,10 @@ const FALLBACK_RU: Dictionary = {
 	"GAMEOVER_BEST": "РЕКОРД",
 	"GAMEOVER_DISTANCE": "ДИСТАНЦИЯ",
 	"GAMEOVER_NEW_RECORD": "НОВЫЙ РЕКОРД!",
+	"HUD_ENERGY": "ЭНЕРГИЯ",
+	"WARN_PULSE_READY": "NULL BREAKER ГОТОВ!",
+	"WARN_NULL_SURGE": "THE NULL УСКОРЯЕТСЯ!",
+	"WARN_DESTRUCTION_WAVE": "ПРОСТРАНСТВО РУШИТСЯ!",
 }
 
 func _ready() -> void:

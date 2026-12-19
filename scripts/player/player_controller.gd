@@ -7,6 +7,7 @@ signal gravity_shifted(surface: int)
 signal pulse_activated(origin: Vector3, is_null_breaker: bool)
 signal player_hit(hazard_type: String)
 signal player_died(reason: String)
+signal energy_changed(charge: float, ready: bool)
 
 var gravity_system: GravitySystem = GravitySystem.new()
 var forward_speed: float = GameConstants.BASE_FORWARD_SPEED
@@ -14,6 +15,8 @@ var is_alive: bool = true
 var invuln_timer: float = 0.0
 var pulse_cooldown: float = 0.0
 var null_breakers: int = 1
+var energy_charge: float = 100.0
+var external_hero_model: Node3D = null
 var hit_flash_timer: float = 0.0
 var run_cycle: float = 0.0
 var active_skin: Dictionary = GameConstants.SKINS[0]
@@ -187,6 +190,26 @@ func _build_hero_mesh() -> void:
 	shift_particles.draw_pass_1 = s_mesh
 	visual_rig.add_child(shift_particles)
 
+## Stage 4 socket: attach a real rigged GLB/GLTF hero model without rewriting gameplay logic.
+func set_hero_model(scene: PackedScene) -> void:
+	if external_hero_model and is_instance_valid(external_hero_model):
+		external_hero_model.queue_free()
+	if visual_rig:
+		for child in visual_rig.get_children():
+			if child is MeshInstance3D:
+				child.visible = false
+	external_hero_model = scene.instantiate() as Node3D
+	if external_hero_model and visual_rig:
+		visual_rig.add_child(external_hero_model)
+
+func add_energy(amount: float) -> void:
+	var was_ready: bool = energy_charge >= 100.0
+	energy_charge = minf(100.0, energy_charge + amount)
+	if energy_charge >= 100.0 and not was_ready:
+		add_null_breaker(1)
+		energy_charge = 0.0
+	energy_changed.emit(energy_charge, energy_charge >= 100.0 or null_breakers > 0)
+
 func apply_skin(skin_id: String) -> void:
 	for s in GameConstants.SKINS:
 		if s["id"] == skin_id:
@@ -209,6 +232,8 @@ func reset_player() -> void:
 	invuln_timer = 1.8
 	pulse_cooldown = 0.0
 	null_breakers = 1
+	energy_charge = 35.0
+	energy_changed.emit(energy_charge, true)
 	hit_flash_timer = 0.0
 	run_cycle = 0.0
 	_pulse_anim_timer = 0.0
