@@ -72,7 +72,7 @@ func _setup_world() -> void:
 	add_child(camera)
 
 	level_generator.reset_world()
-	the_null.reset_null(32.0)
+	the_null.reset_null(44.0)
 	camera.snap_to_player()
 
 func _setup_ui() -> void:
@@ -137,7 +137,7 @@ func _start_game() -> void:
 	hud.update_biome(biome_manager.get_current_biome()["name"])
 	hud.update_breakers(player.null_breakers)
 	level_generator.reset_world()
-	the_null.reset_null(30.0)
+	the_null.reset_null(44.0)
 	camera.snap_to_player()
 	_last_player_z = player.position.z
 

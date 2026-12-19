@@ -44,9 +44,9 @@ const ACTIVE_CHUNKS_AHEAD: int = 8
 const ACTIVE_CHUNKS_BEHIND: int = 2
 
 # Speed & progression
-const BASE_FORWARD_SPEED: float = 24.0
+const BASE_FORWARD_SPEED: float = 14.5
 const MAX_FORWARD_SPEED: float = 56.0
-const SPEED_ACCEL_PER_SEC: float = 0.35
+const SPEED_ACCEL_PER_SEC: float = 0.22
 const BIOME_DISTANCE_INTERVAL: float = 420.0
 
 # Gravity shifting

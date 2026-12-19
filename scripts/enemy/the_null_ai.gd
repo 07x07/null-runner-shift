@@ -11,7 +11,7 @@ signal attack_released(surface: int)
 signal caught_player()
 
 var target_player: PlayerController
-var current_gap: float = 28.0
+var current_gap: float = 42.0
 var min_gap: float = 2.6
 var max_gap: float = 52.0
 var surge_timer: float = 0.0
@@ -140,7 +140,7 @@ func _process(delta: float) -> void:
 	if knockback_timer > 0.0:
 		knockback_timer -= delta
 	else:
-		var pressure: float = 0.9 + target_player.forward_speed * 0.045
+		var pressure: float = 0.45 + target_player.forward_speed * 0.028
 		if surge_timer > 0.0:
 			surge_timer -= delta
 			pressure += 3.2
@@ -174,7 +174,7 @@ func _process(delta: float) -> void:
 func _begin_telegraph() -> void:
 	attack_surface = target_player.gravity_system.current_surface
 	telegraph_timer = 1.65
-	attack_cooldown = _rng.randf_range(6.5, 10.5)
+	attack_cooldown = _rng.randf_range(9.0, 14.0)
 	telegraph_beam.visible = true
 	AudioManager.play_sfx("warning")
 	_update_telegraph_beam()

@@ -206,7 +206,7 @@ func reset_player() -> void:
 	gravity_system.reset()
 	forward_speed = GameConstants.BASE_FORWARD_SPEED
 	is_alive = true
-	invuln_timer = 0.8
+	invuln_timer = 1.8
 	pulse_cooldown = 0.0
 	null_breakers = 1
 	hit_flash_timer = 0.0

@@ -39,7 +39,7 @@ func plan_chunk_layout(chunk_idx: int, prev_safe: int, difficulty: float, rng: R
 	var safe_surface: int = wrapi(prev_safe + chosen_step, 0, 4)
 
 	# Alternating calm / intense pacing
-	var is_calm: bool = (chunk_idx < 2) or (chunk_idx % 5 == 0)
+	var is_calm: bool = (chunk_idx < 4) or (chunk_idx % 4 == 0)
 	var blocked_surfaces: Array[int] = []
 	var obstacles: Array[Dictionary] = []
 
@@ -191,7 +191,7 @@ func spawn_next_chunk() -> void:
 	# Obstacles
 	var obs_nodes: Array[Node3D] = []
 	for o in plan["obstacles"]:
-		var obs_node := ObstacleSystem.create_obstacle_node(o["type"], o["surface"], o["local_z"], biome["accent"], difficulty)
+		var obs_node := ObstacleSystem.create_obstacle_node(o["type"], o["surface"], o["local_z"], Color(1.0, 0.22, 0.32), difficulty)
 		root.add_child(obs_node)
 		obs_nodes.append(obs_node)
 
