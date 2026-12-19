@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  GODOT_VERSION: "4.3"
+  GODOT_VERSION: "4.3.0"
   EXPORT_NAME: "gravity_shift"
 
 jobs:
@@ -27,16 +27,14 @@ jobs:
       - name: Validate project structure & res:// integrity
         run: python3 scripts/ci/validate_project.py
 
-      - name: Install Godot 4.3 headless
-        run: |
-          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip -O godot.zip
-          unzip -q godot.zip
-          sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot4
-          chmod +x /usr/local/bin/godot4
-          rm godot.zip
+      - name: Setup Godot 4.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          include-templates: false
 
       - name: Run GDScript automated test suite
-        run: godot4 --headless --path . --script res://tests/test_suite.gd
+        run: godot --headless --path . --script res://tests/test_suite.gd
 
   export_android:
     name: Export Android APK & AAB
@@ -46,10 +44,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Export Debug APK & Release AAB
+      - name: Setup Godot 4.3 with export templates
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.3.0
+          version: ${{ env.GODOT_VERSION }}
           include-templates: true
 
       - name: Setup Java 17
@@ -85,7 +83,7 @@ jobs:
           if [ -f build/android/release.keystore ]; then
             godot --headless --export-release "Android Release AAB" build/android/${EXPORT_NAME}_release.aab
           else
-            echo "ANDROID_KEYSTORE_BASE64 not configured; exporting unsigned debug-preset AAB check skipped."
+            echo "ANDROID_KEYSTORE_BASE64 not configured; signed Release AAB skipped."
           fi
 
       - name: Upload APK Artifact
