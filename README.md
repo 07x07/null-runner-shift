@@ -1,4 +1,4 @@
-# GRAVITY SHIFT: ESCAPE THE NULL
+# NULL RUNNER: SHIFT
 
 Мобильный 3D action-runner на **Godot 4.3 (GDScript, Mobile Renderer)** для Android (горизонтальная ориентация).
 
@@ -16,7 +16,7 @@
 - `scripts/world/collectible_system.gd` — энергетические кристаллы, редкие артефакты и `NULL BREAKER`.
 - `scripts/world/level_generator.gd` — процедурный генератор чанков с **валидатором проходимости (`validate_chunk_passability`)**: гарантирует минимум 1 свободный маршрут не далее 1 сдвига гравитации от предыдущего выхода.
 - `scripts/systems/scoring_system.gd` — очки, комбо, множитель до `x8`, Near Miss и бонусы.
-- `scripts/systems/save_system.gd` — локальное сохранение JSON (`user://gravity_shift_save.json`): рекорды, облики, достижения, ежедневные задания и настройки качества.
+- `scripts/systems/save_system.gd` — локальное сохранение JSON (`user://null_runner_shift_save.json`): рекорды, облики, достижения, ежедневные задания и настройки качества.
 - `scripts/systems/audio_manager.gd` — процедурный синтез SFX (работает сразу без внешних файлов) с поддержкой замены на реальные `.ogg` в `res://audio/`.
 - `scripts/systems/game_manager.gd` — машина состояний и корректная пауза при сворачивании на Android.
 - `scripts/ui/hud_controller.gd` и `scripts/ui/menu_controller.gd` — главное меню поверх живой 3D-сцены и мобильный Landscape HUD.
@@ -41,8 +41,8 @@
    ```
 5. Экспорт APK / AAB:
    ```bash
-   godot4 --headless --export-debug "Android Debug APK" build/android/gravity_shift_debug.apk
-   godot4 --headless --export-release "Android Release AAB" build/android/gravity_shift_release.aab
+   godot4 --headless --export-debug "Android Debug APK" build/android/null_runner_shift_debug.apk
+   godot4 --headless --export-release "Android Release AAB" build/android/null_runner_shift_release.aab
    ```
 
 ## GitHub Secrets для подписанного Release AAB

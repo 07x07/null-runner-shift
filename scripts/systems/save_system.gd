@@ -2,7 +2,7 @@ extends Node
 ## Local JSON persistence for high score, skins, achievements, daily quests,
 ## stats, and quality/audio settings.
 
-const SAVE_PATH: String = "user://gravity_shift_save.json"
+const SAVE_PATH: String = "user://null_runner_shift_save.json"
 
 var data: Dictionary = {
 	"high_score": 0,

@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless automated test runner for GRAVITY SHIFT: ESCAPE THE NULL.
+## Headless automated test runner for NULL RUNNER: SHIFT.
 ## Loads core scripts directly via preload() so it runs reliably under
 ## `godot --headless --script res://tests/test_suite.gd` without requiring SceneTree autoloads.
 
@@ -11,7 +11,7 @@ var failures: int = 0
 var passed: int = 0
 
 func _init() -> void:
-	print("=== GRAVITY SHIFT AUTOMATED TEST SUITE ===")
+	print("=== NULL RUNNER: SHIFT AUTOMATED TEST SUITE ===")
 	_test_gravity_constants_and_math()
 	_test_biome_distance_math()
 	print("RESULTS: %d passed, %d failed" % [passed, failures])

@@ -9,7 +9,7 @@ on:
 
 env:
   GODOT_VERSION: "4.3.0"
-  EXPORT_NAME: "gravity_shift"
+  EXPORT_NAME: "null_runner_shift"
 
 jobs:
   validate:
@@ -89,13 +89,13 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gravity-shift-android-apk
+          name: null-runner-shift-android-apk
           path: build/android/*.apk
 
       - name: Upload AAB Artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gravity-shift-android-aab
+          name: null-runner-shift-android-aab
           path: build/android/*.aab
           if-no-files-found: ignore

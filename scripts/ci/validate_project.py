@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline & CI static validator for GRAVITY SHIFT: ESCAPE THE NULL."""
+"""Offline & CI static validator for NULL RUNNER: SHIFT."""
 from pathlib import Path
 import re
 import sys

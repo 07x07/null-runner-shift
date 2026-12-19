@@ -25,12 +25,12 @@ func _build_menu() -> void:
 	root.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "GRAVITY SHIFT"
+	title.text = "NULL RUNNER"
 	title.add_theme_font_size_override("font_size", 52)
 	vbox.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "ESCAPE THE NULL"
+	subtitle.text = "SHIFT"
 	subtitle.add_theme_font_size_override("font_size", 24)
 	vbox.add_child(subtitle)
 

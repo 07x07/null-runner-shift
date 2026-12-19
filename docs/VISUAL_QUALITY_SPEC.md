@@ -1,4 +1,4 @@
-# GRAVITY SHIFT — Visual Quality & Asset Requirements Specification
+# NULL RUNNER: SHIFT — Visual Quality & Asset Requirements Specification
 
 Данный документ фиксирует финальные художественные и технические требования к графике проекта и **честный статус** всех игровых ассетов.
 

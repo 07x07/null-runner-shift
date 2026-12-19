@@ -1,11 +1,11 @@
 ; Engine configuration file.
-; GRAVITY SHIFT: ESCAPE THE NULL — Godot 4.3 Mobile 3D Project
+; NULL RUNNER: SHIFT — Godot 4.3 Mobile 3D Project
 
 config_version=5
 
 [application]
 
-config/name="GRAVITY SHIFT: ESCAPE THE NULL"
+config/name="NULL RUNNER: SHIFT"
 config/description="3D action runner with gravity manipulation, procedural multi-route geometry, and active pursuer THE NULL."
 config/version="0.6.0"
 run/main_scene="res://scenes/main.tscn"
