@@ -74,7 +74,7 @@ jobs:
           p.write_text(t, encoding="utf-8")
           # Verify applicationId stayed intact
           assert 'package/unique_name="com.nullrunner.shift"' in t, "applicationId changed!"
-          print(f"Verified versionCode={V_CODE}, versionName={V_NAME}, appId=com.nullrunner.shift")
+          print(f"Verified versionCode=${V_CODE}, versionName=${V_NAME}, appId=com.nullrunner.shift")
           PY
 
       - name: Configure pre-installed Android SDK & Signing Key
