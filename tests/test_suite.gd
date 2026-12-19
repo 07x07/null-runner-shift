@@ -14,6 +14,7 @@ func _init() -> void:
 	print("=== NULL RUNNER: SHIFT AUTOMATED TEST SUITE ===")
 	_test_gravity_constants_and_math()
 	_test_biome_distance_math()
+	_test_localization_csv()
 	print("RESULTS: %d passed, %d failed" % [passed, failures])
 	quit(1 if failures > 0 else 0)
 
@@ -55,3 +56,18 @@ func _test_biome_distance_math() -> void:
 	var expected_names := ["FRACTURE CITY", "VOID SPACE", "NEON LABYRINTH", "COLLAPSE ZONE", "THE CORE"]
 	for i in range(5):
 		_assert_true(str(BiomeMgr.BIOMES[i]["name"]) == expected_names[i], "Biome %d name matches %s" % [i, expected_names[i]])
+
+func _test_localization_csv() -> void:
+	var path := "res://localization/translations.csv"
+	_assert_true(FileAccess.file_exists(path), "translations.csv exists")
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f:
+		var header := f.get_csv_line(",")
+		_assert_true(header.size() >= 3 and header[0] == "keys" and header[1] == "en" and header[2] == "ru", "translations.csv has keys,en,ru header")
+		var count := 0
+		while not f.eof_reached():
+			var row := f.get_csv_line(",")
+			if row.size() >= 3 and not row[0].is_empty():
+				count += 1
+		f.close()
+		_assert_true(count >= 20, "translations.csv contains at least 20 keys")

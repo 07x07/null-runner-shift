@@ -39,7 +39,7 @@ func _build_hud() -> void:
 	root.add_child(top_bar)
 
 	score_label = Label.new()
-	score_label.text = "SCORE: 0"
+	score_label.text = "%s: 0" % tr("HUD_SCORE")
 	score_label.add_theme_font_size_override("font_size", 28)
 	top_bar.add_child(score_label)
 
@@ -82,7 +82,7 @@ func _build_hud() -> void:
 
 	# Landscape Mobile Touch Controls
 	var btn_left := Button.new()
-	btn_left.text = "< SHIFT"
+	btn_left.text = tr("HUD_SHIFT_LEFT")
 	btn_left.custom_minimum_size = Vector2(180, 96)
 	btn_left.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	btn_left.offset_left = 34
@@ -93,7 +93,7 @@ func _build_hud() -> void:
 	root.add_child(btn_left)
 
 	var btn_right := Button.new()
-	btn_right.text = "SHIFT >"
+	btn_right.text = tr("HUD_SHIFT_RIGHT")
 	btn_right.custom_minimum_size = Vector2(180, 96)
 	btn_right.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	btn_right.offset_left = -214
@@ -104,7 +104,7 @@ func _build_hud() -> void:
 	root.add_child(btn_right)
 
 	var btn_pulse := Button.new()
-	btn_pulse.text = "PULSE / BREAKER"
+	btn_pulse.text = tr("HUD_PULSE")
 	btn_pulse.custom_minimum_size = Vector2(210, 72)
 	btn_pulse.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	btn_pulse.offset_left = -229
@@ -118,7 +118,7 @@ func _build_hud() -> void:
 	breaker_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	breaker_label.offset_left = 36
 	breaker_label.offset_top = -170
-	breaker_label.text = "NULL BREAKERS: 1"
+	breaker_label.text = "%s: 1" % tr("HUD_BREAKERS")
 	root.add_child(breaker_label)
 
 	# Pause Overlay
@@ -129,12 +129,12 @@ func _build_hud() -> void:
 	pause_panel.offset_right = 160; pause_panel.offset_bottom = 120
 	var p_vb := VBoxContainer.new()
 	pause_panel.add_child(p_vb)
-	var p_title := Label.new(); p_title.text = "PAUSED"; p_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var p_title := Label.new(); p_title.text = tr("PAUSE_TITLE"); p_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p_vb.add_child(p_title)
-	var p_resume := Button.new(); p_resume.text = "RESUME"
+	var p_resume := Button.new(); p_resume.text = tr("PAUSE_RESUME")
 	p_resume.pressed.connect(func(): pause_pressed.emit())
 	p_vb.add_child(p_resume)
-	var p_menu := Button.new(); p_menu.text = "MAIN MENU"
+	var p_menu := Button.new(); p_menu.text = tr("PAUSE_MENU")
 	p_menu.pressed.connect(func(): menu_pressed.emit())
 	p_vb.add_child(p_menu)
 	root.add_child(pause_panel)
@@ -147,16 +147,16 @@ func _build_hud() -> void:
 	gameover_panel.offset_right = 210; gameover_panel.offset_bottom = 150
 	var g_vb := VBoxContainer.new()
 	gameover_panel.add_child(g_vb)
-	var g_title := Label.new(); g_title.text = "CONSUMED BY THE NULL"; g_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var g_title := Label.new(); g_title.text = tr("GAMEOVER_TITLE"); g_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	g_title.add_theme_font_size_override("font_size", 24)
 	g_vb.add_child(g_title)
 	gameover_stats = Label.new()
 	gameover_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	g_vb.add_child(gameover_stats)
-	var g_retry := Button.new(); g_retry.text = "PLAY AGAIN"
+	var g_retry := Button.new(); g_retry.text = tr("GAMEOVER_RETRY")
 	g_retry.pressed.connect(func(): restart_pressed.emit())
 	g_vb.add_child(g_retry)
-	var g_menu := Button.new(); g_menu.text = "MAIN MENU"
+	var g_menu := Button.new(); g_menu.text = tr("PAUSE_MENU")
 	g_menu.pressed.connect(func(): menu_pressed.emit())
 	g_vb.add_child(g_menu)
 	root.add_child(gameover_panel)
@@ -168,7 +168,7 @@ func _process(delta: float) -> void:
 			warning_banner.text = ""
 
 func update_score(score: int, mult: int, combo: int) -> void:
-	score_label.text = "SCORE: %d" % score
+	score_label.text = "%s: %d" % [tr("HUD_SCORE"), score]
 	combo_label.text = "x%d (%d)" % [mult, combo]
 
 func update_biome(name_str: String) -> void:
@@ -178,15 +178,15 @@ func update_null_danger(ratio: float) -> void:
 	null_bar.value = ratio * 100.0
 
 func update_breakers(count: int) -> void:
-	breaker_label.text = "NULL BREAKERS: %d" % count
+	breaker_label.text = "%s: %d" % [tr("HUD_BREAKERS"), count]
 
 func show_warning(text: String, duration: float = 1.4) -> void:
 	warning_banner.text = text
 	_warn_timer = duration
 
 func show_gameover(score: int, high_score: int, is_new: bool, distance_m: float) -> void:
-	var tag := " (NEW RECORD!)" if is_new else ""
-	gameover_stats.text = "SCORE: %d%s\nBEST: %d\nDISTANCE: %dm" % [score, tag, high_score, int(distance_m)]
+	var tag := " (%s)" % tr("GAMEOVER_NEW_RECORD") if is_new else ""
+	gameover_stats.text = "%s: %d%s\n%s: %d\n%s: %dm" % [tr("HUD_SCORE"), score, tag, tr("GAMEOVER_BEST"), high_score, tr("GAMEOVER_DISTANCE"), int(distance_m)]
 	gameover_panel.visible = true
 
 func hide_overlays() -> void:

@@ -31,6 +31,10 @@ REQUIRED_FILES = [
     "shaders/energy_core.gdshader",
     "tests/test_suite.gd",
     ".github/workflows/android_build.yml",
+    "VISUAL_QUALITY_SPEC.md",
+    "LOCALIZATION_SPEC.md",
+    "localization/translations.csv",
+    "scripts/systems/localization_manager.gd",
     "README.md",
 ]
 
@@ -68,6 +72,20 @@ def main() -> int:
     for p in ROOT.rglob("*"):
         if p.suffix in {".keystore", ".jks"}:
             errors.append(f"Forbidden signing key file in repo: {p.relative_to(ROOT)}")
+
+
+    # 5. Validate localization CSV structure (keys, en, ru)
+    csv_path = ROOT / "localization/translations.csv"
+    if csv_path.exists():
+        import csv as _csv
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            rows = list(_csv.reader(f))
+        if not rows or rows[0][:3] != ["keys", "en", "ru"]:
+            errors.append("localization/translations.csv header must start with: keys,en,ru")
+        else:
+            for line_i, r in enumerate(rows[1:], 2):
+                if len(r) < 3 or not r[0].strip() or not r[1].strip() or not r[2].strip():
+                    errors.append(f"Incomplete translation row {line_i} in localization/translations.csv")
 
     if errors:
         print("VALIDATION FAILED:")

@@ -15,6 +15,7 @@ var data: Dictionary = {
 	"daily_progress": {"crystals": 0, "distance": 0, "shifts": 0},
 	"settings": {
 		"quality": "HIGH",
+		"locale": "en",
 		"sfx_volume": 0.8,
 		"music_volume": 0.65,
 		"vibration": true,
@@ -94,5 +95,14 @@ func get_quality() -> String:
 func set_quality(q: String) -> void:
 	var s: Dictionary = data.get("settings", {})
 	s["quality"] = q
+	data["settings"] = s
+	save_data()
+
+func get_locale() -> String:
+	return str(data.get("settings", {}).get("locale", "en"))
+
+func set_locale(loc: String) -> void:
+	var s: Dictionary = data.get("settings", {})
+	s["locale"] = loc
 	data["settings"] = s
 	save_data()
